@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { articles, contentPath, tools } from "@/lib/site-data";
 import { getMdxArticle, getMdxSlugs, sectionForKind } from "@/lib/mdx";
 import { milkiyat } from "@/lib/partners";
+import { siteBrand } from "@shared/site-brand";
 import { BreadcrumbJsonLd, JsonLd } from "../lib/json-ld";
 import { siteUrl } from "../lib/site-config";
 
@@ -72,7 +73,7 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
             <p className="mt-4 max-w-2xl text-sm leading-7 text-ink/60">These indicators are a starting point for research, not financial advice. Compare them with current files on <a href={milkiyat.url} target="_blank" rel="noopener noreferrer">{milkiyat.name}</a> and the practical guidance in our articles.</p>
           </section>
         </article>
-        <JsonLd data={{ "@context": "https://schema.org", "@type": "Dataset", name: "Estate Insights Pakistan property statistics", description: "Illustrative property price, rent and yield indicators for Pakistan.", url: `${siteUrl}/reports`, creator: { "@type": "Organization", name: "Estate Insights", url: siteUrl } }} />
+        <JsonLd data={{ "@context": "https://schema.org", "@type": "Dataset", name: `${siteBrand.name} Pakistan property statistics`, description: "Illustrative property price, rent and yield indicators for Pakistan.", url: `${siteUrl}/reports`, creator: { "@type": "Organization", name: siteBrand.name, url: siteUrl } }} />
       </main>
     );
   }
@@ -105,7 +106,7 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
         </header>
         <div className="prose-custom mx-auto mt-12 max-w-2xl" dangerouslySetInnerHTML={{ __html: item.html }} />
       </article>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: item.title, description: item.description, author: { "@type": "Person", name: item.author }, datePublished: item.date, dateModified: item.date, mainEntityOfPage: canonical, publisher: { "@type": "Organization", name: "Estate Insights", url: siteUrl } }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: item.title, description: item.description, author: { "@type": "Person", name: item.author }, datePublished: item.date, dateModified: item.date, mainEntityOfPage: canonical, publisher: { "@type": "Organization", name: siteBrand.name, url: siteUrl } }} />
       <BreadcrumbJsonLd items={[{ name: "Home", url: siteUrl }, { name: item.kind, url: `${siteUrl}/${section}` }, { name: item.title, url: canonical }]} />
     </main>
   );

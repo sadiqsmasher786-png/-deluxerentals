@@ -12,7 +12,7 @@ ARTICLES_DIR = ROOT / "content" / "articles"
 FRONTMATTER = re.compile(r"^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$")
 
 app = FastAPI(
-    title="Estate Insights Editorial API",
+    title="Delux Rentals Editorial API",
     description="Read-only catalog of published Pakistan property research. The public website is the Next.js app deployed on Vercel.",
     version="1.0.0",
 )
@@ -51,7 +51,7 @@ def load_articles() -> list[dict[str, str]]:
                 "slug": path.stem,
                 "title": metadata.get("title", path.stem),
                 "description": metadata.get("description", ""),
-                "author": metadata.get("author", "Estate Insights research desk"),
+                "author": metadata.get("author", "Delux Rentals research desk"),
                 "date": metadata.get("date", ""),
                 "category": metadata.get("category", "Property"),
                 "kind": metadata.get("kind", "Article"),
@@ -81,7 +81,7 @@ def get_article(slug: str) -> dict[str, str]:
         "slug": slug,
         "title": metadata.get("title", slug),
         "description": metadata.get("description", ""),
-        "author": metadata.get("author", "Estate Insights research desk"),
+        "author": metadata.get("author", "Delux Rentals research desk"),
         "date": metadata.get("date", ""),
         "category": metadata.get("category", "Property"),
         "kind": metadata.get("kind", "Article"),

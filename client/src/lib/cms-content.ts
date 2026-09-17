@@ -1,3 +1,4 @@
+import { siteBrand } from "@shared/site-brand";
 import { articles, type ContentItem } from "./site-data";
 
 export type CmsPublicContent = {
@@ -33,7 +34,7 @@ export function toContentItem(item: CmsPublicContent): ContentItem {
       day: "2-digit",
       year: "numeric",
     }),
-    author: "Estate Insights editorial team",
+    author: siteBrand.editorialTeam,
     image: item.featuredImage ?? articles[0].image,
     body: item.content ? item.content.split(/\n\s*\n/).filter(Boolean) : [],
   };

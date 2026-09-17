@@ -1,5 +1,5 @@
 [project]
-name = "estate-insights-editorial-api"
+name = "deluxerentals-editorial-api"
 version = "1.0.0"
 description = "Read-only editorial catalog for local development. The public site is Next.js on Vercel."
 requires-python = ">=3.11"

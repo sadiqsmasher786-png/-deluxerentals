@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { articles, getContent, searchContent, tools } from "./site-data";
 
-describe("estate insights content library", () => {
+describe("Delux Rentals content library", () => {
   it("contains a featured lead story and calculator catalog", () => {
     expect(articles.some((item) => item.featured)).toBe(true);
     expect(tools.length).toBeGreaterThanOrEqual(4);

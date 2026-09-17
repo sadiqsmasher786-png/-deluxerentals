@@ -1,9 +1,9 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { JsonLd } from "./lib/json-ld";
+import { siteBrand } from "./lib/site-brand";
 import { siteUrl } from "./lib/site-config";
 
-// Safe URL fallback ensure karne ke liye helper
 const safeSiteUrl = siteUrl && siteUrl.trim() !== "" ? siteUrl : "http://localhost:3000";
 
 function getValidMetadataBase(): URL {
@@ -17,16 +17,16 @@ function getValidMetadataBase(): URL {
 export const metadata: Metadata = {
   metadataBase: getValidMetadataBase(),
   title: {
-    default: "Estate Insights | Property research, guides and tools",
-    template: "%s | Estate Insights",
+    default: siteBrand.titleDefault,
+    template: siteBrand.titleTemplate,
   },
-  description: "Independent Pakistan property research, neighbourhood guides and free calculators for buyers, renters and overseas families.",
+  description: siteBrand.description,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    siteName: "Estate Insights",
-    title: "Estate Insights | Property research, guides and tools",
-    description: "Independent Pakistan property research, neighbourhood guides and free calculators for buyers, renters and overseas families.",
+    siteName: siteBrand.name,
+    title: siteBrand.titleDefault,
+    description: siteBrand.description,
     url: safeSiteUrl,
   },
   twitter: { card: "summary_large_image" },
@@ -36,16 +36,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body className="bg-background text-foreground antialiased">
-        <div className="max-w-[1280px] mx-auto px-4 md:px-6">
-          {children}
-        </div>
+        <div className="max-w-[1280px] mx-auto px-4 md:px-6">{children}</div>
         <JsonLd
           data={{
             "@context": "https://schema.org",
             "@type": "WebSite",
-            name: "Estate Insights",
+            name: siteBrand.name,
             url: safeSiteUrl,
-            description: "Independent Pakistan property research and decision tools.",
+            description: siteBrand.description,
             potentialAction: {
               "@type": "SearchAction",
               target: `${safeSiteUrl}/search?query={search_term_string}`,
@@ -57,9 +55,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           data={{
             "@context": "https://schema.org",
             "@type": "Organization",
-            name: "Estate Insights",
+            name: siteBrand.name,
             url: safeSiteUrl,
-            description: "Editorial research desk for Pakistan property decisions, published alongside the Milkiyat marketplace.",
+            description: `${siteBrand.name} — rental guides and property tools at ${siteBrand.domain}.`,
           }}
         />
       </body>

@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { remark } from "remark";
 import remarkHtml from "remark-html";
+import { siteBrand } from "@shared/site-brand";
 
 export type MdxArticle = {
   slug: string;
@@ -50,7 +51,7 @@ export async function getMdxArticle(slug: string): Promise<MdxArticle | null> {
       slug,
       title: metadata.title ?? slug,
       description: metadata.description ?? "",
-      author: metadata.author ?? "Estate Insights research desk",
+      author: metadata.author ?? siteBrand.researchDesk,
       date: metadata.date ?? "",
       category: metadata.category ?? "Property",
       kind: metadata.kind ?? "Article",

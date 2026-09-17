@@ -1,8 +1,8 @@
-# Estate Insights Platform
+# Delux Rentals (deluxerentals.online)
 
 ## Product architecture
 
-This build is an editorial-first Pakistan property research desk. The public experience is organized around a calm reading surface, a content taxonomy, reusable content cards, and browser-side decision tools. Live inventory citations point to [Milkiyat](https://milkiyat.com/). An optional FastAPI catalog in `services/editorial-api/` is local-only; Vercel serves the Next.js site.
+This build is **Delux Rentals** at **deluxerentals.online** — an editorial-first Pakistan property rental desk with buying and society guides where renters and landlords need them. The public experience is organized around a calm reading surface, a content taxonomy, reusable content cards, and browser-side decision tools. Live inventory citations point to [Milkiyat](https://milkiyat.com/). An optional FastAPI catalog in `services/editorial-api/` is local-only; Vercel serves the Next.js site.
 
 ### Public routes
 

@@ -230,9 +230,9 @@ export default function AdminCMS() {
       <aside className="admin-sidebar">
         <div className="mb-8">
           <Link href="/" className="flex items-center gap-3">
-            <span className="brand-mark">ei</span>
+            <span className="brand-mark">dr</span>
             <span className="font-display text-[20px] font-semibold">
-              Estate Insights
+              Delux Rentals
             </span>
           </Link>
         </div>
@@ -268,7 +268,7 @@ export default function AdminCMS() {
       </aside>
       <main className="admin-main">
         <div className="admin-topbar">
-          <div className="admin-breadcrumb"><span>Estate Insights</span><ChevronRight size={14} /><strong>{section}</strong></div>
+          <div className="admin-breadcrumb"><span>Delux Rentals</span><ChevronRight size={14} /><strong>{section}</strong></div>
           <div className="admin-topbar-actions">
             <label className="admin-search"><Search size={15} /><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search content" aria-label="Search content" /></label>
             <button className="admin-icon-button" aria-label="Refresh content" title="Refresh content" onClick={() => void contentQuery.refetch()}><RefreshCw size={16} /></button>
@@ -600,7 +600,7 @@ function UtilityPanel({ section }: { section: string }) {
           className="form-input"
           value={seo.title}
           onChange={event => setSeo({ ...seo, title: event.target.value })}
-          placeholder="Estate Insights"
+          placeholder="Delux Rentals"
         />
       </label>
       <label className="grid gap-2 text-xs font-semibold text-ink/60">

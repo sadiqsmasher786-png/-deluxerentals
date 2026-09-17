@@ -2,14 +2,15 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { ArrowUpRight, ChevronRight, Menu, Search, X } from "lucide-react";
 import { primaryNav } from "@/config/navigation";
+import { siteBrand } from "@shared/site-brand";
 import { milkiyat } from "@/lib/partners";
 import { tools } from "@/lib/site-data";
 
 export function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-3 group" aria-label="Estate Insights home">
-      <span className="brand-mark">ei</span>
-      <span className="font-display text-[20px] font-semibold tracking-[-0.04em]">Estate Insights</span>
+    <Link href="/" className="flex items-center gap-3 group" aria-label={`${siteBrand.name} home`}>
+      <span className="brand-mark">{siteBrand.mark}</span>
+      <span className="font-display text-[20px] font-semibold tracking-[-0.04em]">{siteBrand.name}</span>
     </Link>
   );
 }
@@ -101,8 +102,8 @@ function Footer() {
         <div>
           <Logo />
           <p className="mt-5 max-w-xs text-sm leading-6 text-ivory/60">
-            Independent research for Pakistan property decisions — Islamabad, Lahore, Karachi and the
-            overseas buyers trying to shop them from far away.
+            {siteBrand.name} is your rental desk for Pakistan — guides for tenants and landlords,
+            society notes, and tools hosted at {siteBrand.domain}.
           </p>
           <a
             href={milkiyat.url}
@@ -110,7 +111,7 @@ function Footer() {
             rel="noopener noreferrer"
             className="mt-4 inline-flex text-sm text-ivory/70 transition-colors hover:text-white"
           >
-            Browse live listings on {milkiyat.name}
+            Browse live rentals on {milkiyat.name}
           </a>
         </div>
         <FooterColumn
@@ -134,7 +135,7 @@ function Footer() {
         <FooterColumn title="Tools" links={tools.map(tool => [tool.name, `/tools/${tool.slug}`])} />
       </div>
       <div className="container flex flex-col justify-between gap-3 border-t border-ivory/10 py-5 text-xs text-ivory/50 md:flex-row">
-        <span>© 2026 Estate Insights. Built for useful real-estate decisions.</span>
+        <span>© 2026 {siteBrand.name}. {siteBrand.domain}</span>
         <span>Privacy · Terms · Editorial policy</span>
       </div>
     </footer>

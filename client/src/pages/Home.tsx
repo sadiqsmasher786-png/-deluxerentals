@@ -27,6 +27,7 @@ import { ToolCard } from "@/components/content/ToolCard";
 import { PublicLayout, Logo } from "@/components/layout/PublicLayout";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { mergePublishedContent, toContentItem, type CmsPublicContent } from "@/lib/cms-content";
+import { siteBrand } from "@shared/site-brand";
 import { milkiyat } from "@/lib/partners";
 import { RichText } from "@/lib/rich-text";
 import {
@@ -129,7 +130,7 @@ function HeroVisual() {
 }
 
 export default function Home() {
-  usePageTitle("Research for real-estate decisions");
+  usePageTitle("Pakistan property rentals and guides");
   const publishedContentQuery = trpc.content.list.useQuery({});
   const publishedContent = publishedContentQuery.data;
   const publicItems = mergePublishedContent(articles, publishedContent as CmsPublicContent[] | undefined);
@@ -145,21 +146,19 @@ export default function Home() {
         <section className="container grid gap-10 pb-16 pt-12 md:pb-24 md:pt-20 lg:grid-cols-[1.03fr_.97fr] lg:items-center lg:gap-16">
           <div className="max-w-xl">
             <div className="eyebrow flex items-center gap-2">
-              <span className="status-dot" /> Independent property intelligence
+              <span className="status-dot" /> {siteBrand.domain}
             </div>
             <h1 className="display-heading hero-title mt-6">
-              Read the market.
+              {siteBrand.heroTitle}
               <br />
-              <em>Move with clarity.</em>
+              <em>{siteBrand.heroEmphasis}</em>
             </h1>
             <p className="mt-6 max-w-lg text-[17px] leading-8 text-ink/65">
-              Pakistan-focused articles, field guides and simple tools for
-              buyers, renters and overseas families who want a calmer way to
-              read the market.
+              {siteBrand.heroLead}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/articles" className="button button-coral">
-                Explore the journal <ArrowRight size={17} />
+              <Link href="/articles/renting-without-regrets" className="button button-coral">
+                Rental guides <ArrowRight size={17} />
               </Link>
               <Link href="/tools" className="button button-outline">
                 Try a calculator <Calculator size={16} />
@@ -173,8 +172,8 @@ export default function Home() {
                 <CheckCircle2 size={16} className="text-coral" /> Updated weekly
               </span>
               <span className="flex items-center gap-2">
-                <CheckCircle2 size={16} className="text-coral" /> Built for real
-                decisions
+                <CheckCircle2 size={16} className="text-coral" /> Tenants &amp;
+                landlords
               </span>
             </div>
           </div>
@@ -190,8 +189,8 @@ export default function Home() {
         <section className="container pb-24">
           <SectionHeading
             eyebrow="The lead story"
-            title="A sharper read on what moves Pakistan’s property markets"
-            description="Skip the generic advice. Follow the forces shaping prices, rents and real decisions in Islamabad, Lahore, Karachi and the neighbourhoods people actually live in."
+            title="Rental and market notes for Pakistan property"
+            description="From monthly rent checks to society block guides — practical reading for tenants, landlords and buyers comparing Islamabad, Lahore and Karachi."
             href="/articles/where-property-prices-are-heading-next"
             linkLabel="Read the lead"
           />
@@ -292,13 +291,13 @@ function Newsletter() {
         <div className="absolute -right-2 -top-2 h-36 w-36 rounded-full border border-coral/40" />
         <div className="relative grid gap-8 md:grid-cols-[1fr_1fr] md:items-end">
           <div>
-            <p className="eyebrow text-coral">The Sunday brief</p>
+            <p className="eyebrow text-coral">{siteBrand.name} brief</p>
             <h2 className="font-display mt-4 max-w-md text-[38px] font-semibold leading-[.98] tracking-[-0.05em] md:text-[48px]">
-              A clearer week in property.
+              A clearer week in rentals.
             </h2>
             <p className="mt-5 max-w-md text-sm leading-6 text-ivory/60">
-              One useful market signal, one practical guide and one tool worth
-              bookmarking. No noise.
+              One rental tip, one society guide and one calculator worth
+              bookmarking from {siteBrand.domain}. No noise.
             </p>
           </div>
           <div>
@@ -778,7 +777,7 @@ export function SearchPage() {
 }
 
 export function AboutPage() {
-  usePageTitle("About Estate Insights");
+  usePageTitle(`About ${siteBrand.name}`);
   return (
     <PublicLayout>
       <main className="container py-14 md:py-20">
@@ -786,14 +785,15 @@ export function AboutPage() {
           <div>
             <p className="eyebrow">Why we exist</p>
             <h1 className="display-heading mt-5">
-              Property advice should leave you feeling more capable.
+              Rental decisions should feel clear before you sign.
             </h1>
           </div>
           <p className="text-[17px] leading-8 text-ink/60">
-            Estate Insights is the research desk for Pakistan property
-            decisions. We publish field notes, neighbourhood guides and
-            calculators so a buyer in Islamabad or a family in the Gulf can
-            think clearly before anyone asks for a token.
+            {siteBrand.name} is the editorial home at {siteBrand.domain} for
+            Pakistan property rentals and related buying guides. We publish
+            tenant checklists, society block notes and calculators so a family
+            in Islamabad or overseas can compare options before advance rent or
+            a token changes hands.
           </p>
         </div>
         <div className="mt-16 grid gap-5 md:grid-cols-3">
@@ -827,8 +827,8 @@ export function AboutPage() {
               {milkiyat.name}
             </a>
             , the Islamabad-based marketplace for browsing verified listings
-            across Pakistan. Estate Insights is published alongside that
-            marketplace: the research stays editorial; the listings live on{" "}
+            across Pakistan. {siteBrand.name} is published alongside that
+            marketplace: the rental guides stay editorial; the listings live on{" "}
             <a href={milkiyat.aboutUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
               Milkiyat’s public site
             </a>
@@ -976,7 +976,7 @@ export function LoginPage() {
         Admin sign in
       </h1>
       <p className="mt-3 max-w-sm text-sm leading-6 text-ink/55">
-        Use your Estate Insights administrator credentials.
+        Use your {siteBrand.name} administrator credentials.
       </p>
       <form
         onSubmit={event => {
@@ -1039,7 +1039,7 @@ function AdminWorkspace() {
           Sign in to continue
         </h1>
         <p className="mt-3 max-w-sm text-sm leading-6 text-ink/55">
-          Only authorized editors can access the Estate Insights workspace.
+          Only authorized editors can access the {siteBrand.name} workspace.
         </p>
         <button
           className="button button-dark mt-7"
