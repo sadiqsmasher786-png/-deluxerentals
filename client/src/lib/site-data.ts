@@ -104,6 +104,24 @@ export const articles: ContentItem[] = [
     ],
   },
   {
+    slug: "park-view-city-islamabad-block-list",
+    kind: "Guide",
+    title: "Park View City Islamabad block list — complete list and block-wise guide",
+    excerpt:
+      "Lettered blocks A–J, Overseas, Golf Estate and Hills Estate — what each area is known for and how to compare plots without society-wide guesswork.",
+    category: "Area guides",
+    readTime: "14 min read",
+    date: "Sep 17, 2026",
+    author: "Editorial team",
+    image: "/images/articles/park-view-city-islamabad-blocks.jpg",
+    body: [
+      "Park View City is not one uniform market. Block names change plot sizes, possession readiness, surrounding construction and price — so a society-wide “rate” is usually the wrong question.",
+      "Most buyers encounter eight lettered residential blocks (A, B, C, D, E, F, H, J) plus Overseas Block, Golf Estate and Hills Estate. Downtown Commercial and The Walk are commercial precincts, not standard residential blocks.",
+      `When you have two or three blocks on your shortlist, compare live plots in the same marla size on [${milkiyat.name}](${milkiyat.url}) before anyone asks for a token. Block logic first, live inventory second, management records last.`,
+      "Confirm plot number on the latest layout, possession and dues, then walk the sector if you can. A listing title and the management map should tell the same story.",
+    ],
+  },
+  {
     slug: "living-in-islamabad-f-sectors",
     kind: "Area guide",
     title: "Living in Islamabad’s F-sectors: a local guide for buyers and renters",
