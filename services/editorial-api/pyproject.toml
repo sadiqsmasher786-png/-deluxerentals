@@ -1,0 +1,12 @@
+[project]
+name = "estate-insights-editorial-api"
+version = "1.0.0"
+description = "Read-only editorial catalog for local development. The public site is Next.js on Vercel."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.116.1",
+  "uvicorn[standard]==0.35.0",
+]
+
+[tool.uvicorn]
+app = "main:app"
