@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useLocation, useRoute } from "wouter";
+import Image from "next/image";
+import { Link, useLocation, useRoute, useSearch } from "wouter";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -195,11 +196,16 @@ export default function Home() {
             linkLabel="Read the lead"
           />
           <div className="feature-story grid overflow-hidden rounded-[22px] bg-sand md:grid-cols-[1fr_1.1fr]">
-            <img
-              src={publicArticles[0].image}
-              alt="Modern home exterior"
-              className="h-72 w-full object-cover md:h-full"
-            />
+            <div className="relative h-72 w-full md:h-full">
+              <Image
+                src={publicArticles[0].image}
+                alt={publicArticles[0].title}
+                fill
+                sizes="(max-width: 768px) 100vw, 45vw"
+                className="object-cover"
+                priority
+              />
+            </div>
             <div className="flex flex-col justify-between p-7 md:p-10">
               <div>
                 <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink/50">
@@ -465,11 +471,15 @@ export function ContentDetailPage() {
               </p>
             </div>
           </div>
-          <img
-            src={item.image}
-            alt={item.title}
-            className="mt-10 h-[300px] w-full rounded-[20px] object-cover md:h-[500px]"
-          />
+          <div className="relative mt-10 h-[300px] w-full overflow-hidden rounded-[20px] md:h-[500px]">
+            <Image
+              src={item.image}
+              alt={item.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 896px"
+              className="object-cover"
+            />
+          </div>
           <article className="prose-custom mx-auto mt-12 max-w-2xl">
             {item.body.map(paragraph => (
               <RichText key={paragraph} text={paragraph} />
@@ -734,7 +744,11 @@ function CalcField({
 
 export function SearchPage() {
   usePageTitle("Search");
-  const [query, setQuery] = useState("");
+  const search = useSearch();
+  const [query, setQuery] = useState(() => {
+    const params = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search);
+    return params.get("query") ?? "";
+  });
   const results = useMemo(() => searchContent(query), [query]);
   return (
     <PublicLayout>

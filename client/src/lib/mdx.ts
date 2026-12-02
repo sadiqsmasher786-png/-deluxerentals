@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { remark } from "remark";
+import remarkGfm from "remark-gfm";
 import remarkHtml from "remark-html";
 import { siteBrand } from "@shared/site-brand";
 
@@ -25,7 +26,10 @@ export function sectionForKind(kind: string) {
 }
 
 function decorateExternalLinks(html: string) {
-  return html.replace(/<a href="(https?:[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener noreferrer"');
+  return html.replace(
+    /<a href="(https?:[^"]+)"/g,
+    '<a href="$1" target="_blank" rel="noopener noreferrer"'
+  );
 }
 
 function parseFrontmatter(source: string) {
@@ -33,10 +37,12 @@ function parseFrontmatter(source: string) {
   if (!match) throw new Error("MDX article is missing frontmatter");
 
   const metadata = Object.fromEntries(
-    match[1].split("\n").flatMap((line) => {
+    match[1].split("\n").flatMap(line => {
       const separator = line.indexOf(":");
-      return separator === -1 ? [] : [[line.slice(0, separator).trim(), line.slice(separator + 1).trim()]];
-    }),
+      return separator === -1
+        ? []
+        : [[line.slice(0, separator).trim(), line.slice(separator + 1).trim()]];
+    })
   );
 
   return { metadata, body: match[2] };
@@ -44,9 +50,15 @@ function parseFrontmatter(source: string) {
 
 export async function getMdxArticle(slug: string): Promise<MdxArticle | null> {
   try {
-    const source = await fs.readFile(path.join(articlesDirectory, `${slug}.mdx`), "utf8");
+    const source = await fs.readFile(
+      path.join(articlesDirectory, `${slug}.mdx`),
+      "utf8"
+    );
     const { metadata, body } = parseFrontmatter(source);
-    const processed = await remark().use(remarkHtml).process(body);
+    const processed = await remark()
+      .use(remarkGfm)
+      .use(remarkHtml)
+      .process(body);
     return {
       slug,
       title: metadata.title ?? slug,
@@ -64,5 +76,7 @@ export async function getMdxArticle(slug: string): Promise<MdxArticle | null> {
 
 export async function getMdxSlugs() {
   const entries = await fs.readdir(articlesDirectory, { withFileTypes: true });
-  return entries.filter((entry) => entry.isFile() && entry.name.endsWith(".mdx")).map((entry) => entry.name.replace(/\.mdx$/, ""));
+  return entries
+    .filter(entry => entry.isFile() && entry.name.endsWith(".mdx"))
+    .map(entry => entry.name.replace(/\.mdx$/, ""));
 }
