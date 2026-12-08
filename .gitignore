@@ -101,6 +101,9 @@ jspm_packages/
 # Next.js build output
 .next
 
+# Generated locality content (rebuild with `pnpm localities:build`)
+content/localities/
+
 # Nuxt.js build / generate output
 .nuxt
 

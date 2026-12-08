@@ -30,7 +30,7 @@ const listingMetadata: Record<string, { title: string; description: string }> =
     guides: {
       title: "Pakistan property guides",
       description:
-        "Step-by-step guides for the big property decisions — from first-home checklists to buying from abroad.",
+        "Step-by-step guides for the big property decisions, from first-home checklists to buying from abroad.",
     },
     areas: {
       title: "Pakistan area guides",
@@ -40,7 +40,7 @@ const listingMetadata: Record<string, { title: string; description: string }> =
     tools: {
       title: "Free property calculators",
       description:
-        "Transparent calculators for rental yield, affordability, mortgages and ROI — with the assumptions left visible.",
+        "Transparent calculators for rental yield, affordability, mortgages and ROI, with the assumptions left visible.",
     },
   };
 
@@ -55,7 +55,7 @@ const pageMetadata: Record<string, { title: string; description: string }> = {
   },
   contact: {
     title: "Contact",
-    description: `Reach the ${siteBrand.name} editorial team — we read every note, especially the specific ones.`,
+    description: `Reach the ${siteBrand.name} editorial team, we read every note, especially the specific ones.`,
   },
   search: {
     title: "Search",
@@ -269,7 +269,7 @@ function ReportsPage() {
           </h1>
           <p className="mt-6 text-lg leading-8 text-ink/65">
             Illustrative desk figures for how we talk about prices, rents and
-            yields — not an official index.
+            yields, not an official index.
           </p>
         </header>
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

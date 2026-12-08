@@ -11,6 +11,8 @@ This build is **Delux Rentals** at **deluxerentals.online** — an editorial-fir
 | `/` | Editorial home, featured story, metrics, tools and newsletter |
 | `/articles`, `/guides` | Content listing views |
 | `/articles/[slug]`, `/guides/[slug]` | Reusable SEO content detail view |
+| `/cities`, `/cities/[city]` | City hub pages (19 cities) |
+| `/societies`, `/societies/[city]/[slug]` | Housing-society/locality rental guides (5,776 pages) |
 | `/tools`, `/tools/[slug]` | Calculator index and client-side calculator pages |
 | `/search` | Search across the seeded content library |
 | `/about`, `/contact` | Trust and contact pages |
@@ -26,7 +28,24 @@ The project uses Next.js, Prisma, and Neon PostgreSQL. Admin credentials are sto
 
 ### SEO architecture
 
-Public articles and guides are server-rendered from `content/articles/*.mdx` through the Next catch-all route. Reports are a read-only statistics view; calculators remain public utilities with formula values managed from the admin Tool settings panel. Article and calculator routes expose route-level `metadata`, canonical URLs, Open Graph fields and JSON-LD for `WebSite`, `Article`, `BreadcrumbList`, `FAQPage` and `SoftwareApplication`. `app/sitemap.ts` and `app/robots.ts` generate discovery files from the current content and tools. Set `NEXT_PUBLIC_SITE_URL` in production to the canonical site origin.
+Public articles and guides are server-rendered from `content/articles/*.mdx` through the Next catch-all route. City and society pages are server-rendered from generated JSON in `content/localities/` (gitignored — rebuild with `pnpm localities:build`, which also runs automatically before `next build`). Reports are a read-only statistics view; calculators remain public utilities with formula values managed from the admin Tool settings panel. Article and calculator routes expose route-level `metadata`, canonical URLs, Open Graph fields and JSON-LD for `WebSite`, `Article`, `BreadcrumbList`, `FAQPage` and `SoftwareApplication`. `app/sitemap.ts` and `app/robots.ts` generate discovery files from the current content and tools. Set `NEXT_PUBLIC_SITE_URL` in production to the canonical site origin.
+
+### Cities & societies content pipeline
+
+`scripts/build-locality-data.mjs` (`pnpm localities:build`) reads
+`Cities_Societies/milkiyat-locality-audit-all-all-19.csv` (approved rows only —
+the allowlist) and `Cities_Societies/locality-guides.jsonl`, then writes
+`content/localities/index.json` + `{city}.json`. It enforces the Milkiyat
+anti-spam rules: only approved rows are emitted, society links always use the
+approved `hub_url_slug`, each guide carries exactly two milkiyat.com links
+(society hub + city hub), and HighlandPK branding is rewritten to Delux
+Rentals. Guides get a rental-focused intro and "Rent or Buy" title framing.
+
+Routes: `/cities` (index), `/cities/[city]` (hub with the single Milkiyat city
+card), `/societies` (full index), `/societies/[city]/[slug]` (guide detail —
+Milkiyat links stay inline in the body only, no extra card). Readers live in
+`app/lib/localities.ts`; markdown renders through `markdownToHtml()` in
+`client/src/lib/mdx.ts`.
 
 ### Media
 

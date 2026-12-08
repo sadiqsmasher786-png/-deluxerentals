@@ -10,8 +10,8 @@
   "scripts": {
     "dev": "tsx watch server/_core/index.ts",
     "dev:api": "cd services/editorial-api && ../../.venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 --reload",
-    "build": "next build && esbuild server/_core/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
-    "vercel-build": "prisma generate && next build && esbuild server/_core/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
+    "build": "node scripts/build-locality-data.mjs && next build && esbuild server/_core/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
+    "vercel-build": "prisma generate && node scripts/build-locality-data.mjs && next build && esbuild server/_core/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
     "start": "cross-env NODE_ENV=production node dist/index.js",
     "check": "tsc --noEmit",
     "format": "prettier --write .",
@@ -19,7 +19,8 @@
     "test": "vitest run",
     "ci": "pnpm test && pnpm check",
     "db:push": "prisma db push",
-    "admin:create": "tsx scripts/create-admin.ts"
+    "admin:create": "tsx scripts/create-admin.ts",
+    "localities:build": "node scripts/build-locality-data.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

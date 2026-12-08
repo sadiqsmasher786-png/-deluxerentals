@@ -5,6 +5,7 @@ import { milkiyat } from "@/lib/partners";
 const navLinks = [
   ["Articles", "/articles"],
   ["Guides", "/guides"],
+  ["Cities", "/cities"],
   ["Areas", "/areas"],
   ["Reports", "/reports"],
   ["Tools", "/tools"],
@@ -146,7 +147,7 @@ export function SiteFooter() {
         <div>
           <Logo />
           <p className="mt-5 max-w-xs text-sm leading-6 text-ivory/60">
-            {siteBrand.name} is your rental desk for Pakistan — guides for
+            {siteBrand.name} is your rental desk for Pakistan, guides for
             tenants and landlords, society notes, and tools hosted at{" "}
             {siteBrand.domain}.
           </p>
@@ -164,6 +165,8 @@ export function SiteFooter() {
           links={[
             ["Articles", "/articles"],
             ["Guides", "/guides"],
+            ["Cities & societies", "/cities"],
+            ["Society index", "/societies"],
             ["Areas", "/areas"],
             ["Reports", "/reports"],
           ]}

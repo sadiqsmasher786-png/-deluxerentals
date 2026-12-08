@@ -42,7 +42,7 @@ export const metadata: Metadata = {
         url: ogImage,
         width: 1200,
         height: 800,
-        alt: `${siteBrand.name} — Pakistan property rentals and guides`,
+        alt: `${siteBrand.name}, Pakistan property rentals and guides`,
       },
     ],
   },
@@ -60,7 +60,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <body className="bg-background text-foreground antialiased">
-        <div className="max-w-[1280px] mx-auto px-4 md:px-6">{children}</div>
+        {children}
         <JsonLd
           data={{
             "@context": "https://schema.org",
@@ -81,7 +81,7 @@ export default function RootLayout({
             "@type": "Organization",
             name: siteBrand.name,
             url: safeSiteUrl,
-            description: `${siteBrand.name} — rental guides and property tools at ${siteBrand.domain}.`,
+            description: `${siteBrand.name}, rental guides and property tools at ${siteBrand.domain}.`,
           }}
         />
       </body>

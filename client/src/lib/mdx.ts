@@ -48,6 +48,14 @@ function parseFrontmatter(source: string) {
   return { metadata, body: match[2] };
 }
 
+export function markdownToHtml(markdown: string) {
+  return remark()
+    .use(remarkGfm)
+    .use(remarkHtml)
+    .process(markdown)
+    .then(processed => decorateExternalLinks(processed.toString()));
+}
+
 export async function getMdxArticle(slug: string): Promise<MdxArticle | null> {
   try {
     const source = await fs.readFile(
@@ -55,10 +63,7 @@ export async function getMdxArticle(slug: string): Promise<MdxArticle | null> {
       "utf8"
     );
     const { metadata, body } = parseFrontmatter(source);
-    const processed = await remark()
-      .use(remarkGfm)
-      .use(remarkHtml)
-      .process(body);
+    const html = await markdownToHtml(body);
     return {
       slug,
       title: metadata.title ?? slug,
@@ -67,7 +72,7 @@ export async function getMdxArticle(slug: string): Promise<MdxArticle | null> {
       date: metadata.date ?? "",
       category: metadata.category ?? "Property",
       kind: metadata.kind ?? "Article",
-      html: decorateExternalLinks(processed.toString()),
+      html,
     };
   } catch {
     return null;

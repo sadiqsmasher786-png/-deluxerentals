@@ -102,7 +102,7 @@ function Footer() {
         <div>
           <Logo />
           <p className="mt-5 max-w-xs text-sm leading-6 text-ivory/60">
-            {siteBrand.name} is your rental desk for Pakistan — guides for tenants and landlords,
+            {siteBrand.name} is your rental desk for Pakistan, guides for tenants and landlords,
             society notes, and tools hosted at {siteBrand.domain}.
           </p>
           <a

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { articles, contentPath, tools } from "@/lib/site-data";
 import { getMdxArticle, getMdxSlugs, sectionForKind } from "@/lib/mdx";
+import { getCity, listCities, localityPath } from "./lib/localities";
 import { siteUrl } from "./lib/site-config";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -46,14 +47,34 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
+  const cities = await listCities();
+  const cityData = await Promise.all(
+    cities.map(async city => ({ index: city, data: await getCity(city.slug) }))
+  );
+  const cityRoutes = cityData.flatMap(({ index, data }) => [
+    {
+      url: `${siteUrl}/cities/${index.slug}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    },
+    ...(data?.localities ?? []).map(locality => ({
+      url: `${siteUrl}${localityPath(index.slug, locality.slug)}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+  ]);
+
   return [
     ...staticRoutes.map(({ path, priority }) => ({
       url: `${siteUrl}/${path}`,
       changeFrequency: "weekly" as const,
       priority,
     })),
+    { url: `${siteUrl}/cities`, changeFrequency: "weekly" as const, priority: 0.8 },
+    { url: `${siteUrl}/societies`, changeFrequency: "weekly" as const, priority: 0.7 },
     ...mdxRoutes,
     ...fallbackRoutes,
     ...toolRoutes,
+    ...cityRoutes,
   ];
 }

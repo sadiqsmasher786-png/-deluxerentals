@@ -80,48 +80,35 @@ function SectionHeading({
 
 function HeroVisual() {
   return (
-    <div className="hero-visual relative overflow-hidden rounded-[24px] bg-[#c6d7d5] p-5 md:p-7">
-      <div
-        className="absolute inset-0 opacity-35"
-        style={{
-          backgroundImage: "radial-gradient(#17433f 1px, transparent 1px)",
-          backgroundSize: "18px 18px",
-        }}
+    <div className="hero-visual relative overflow-hidden rounded-[24px] bg-[#c6d7d5]">
+      <Image
+        src="https://res.cloudinary.com/lzpw4doj/image/upload/v1796435630/highlandpk/localities/islamabad/park-view-city-islamabad/cover.jpg"
+        alt="Residential housing society in Islamabad, Pakistan"
+        fill
+        priority
+        sizes="(max-width: 768px) 100vw, 45vw"
+        className="object-cover"
       />
-      <div className="relative flex h-full min-h-[430px] flex-col justify-between">
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/25 to-ink/10" />
+      <div className="relative flex h-full min-h-[430px] flex-col justify-between p-5 md:p-7">
         <div className="flex items-center justify-between">
-          <span className="rounded-full border border-ink/15 bg-ivory/70 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em]">
+          <span className="rounded-full border border-ivory/25 bg-ink/30 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory backdrop-blur-sm">
             Market note / 08
           </span>
-          <span className="rounded-full bg-ink px-3 py-1.5 text-[11px] font-semibold text-ivory">
+          <span className="rounded-full bg-ivory px-3 py-1.5 text-[11px] font-semibold text-ink">
             2026 outlook
           </span>
         </div>
-        <div className="relative mx-auto flex w-full max-w-[420px] items-end justify-center gap-3 pb-8 pt-12">
-          <div className="building building-a">
-            <span>10</span>
-          </div>
-          <div className="building building-b">
-            <span>14</span>
-          </div>
-          <div className="building building-c">
-            <span>08</span>
-          </div>
-          <div className="building building-d">
-            <span>18</span>
-          </div>
-          <div className="absolute bottom-0 left-1/2 h-1 w-[85%] -translate-x-1/2 rounded-full bg-ink/70" />
-        </div>
-        <div className="relative flex items-end justify-between gap-5">
+        <div className="flex items-end justify-between gap-5">
           <div>
-            <p className="font-display text-[40px] font-semibold leading-none tracking-[-0.06em]">
+            <p className="font-display text-[40px] font-semibold leading-none tracking-[-0.06em] text-ivory">
               +7.4%
             </p>
-            <p className="mt-2 text-xs text-ink/60">
+            <p className="mt-2 text-xs text-ivory/75">
               Annual median rent growth
             </p>
           </div>
-          <div className="max-w-[180px] text-right text-xs leading-5 text-ink/60">
+          <div className="max-w-[180px] text-right text-xs leading-5 text-ivory/75">
             A calm view of the numbers behind the noise.
           </div>
         </div>
@@ -191,7 +178,7 @@ export default function Home() {
           <SectionHeading
             eyebrow="The lead story"
             title="Rental and market notes for Pakistan property"
-            description="From monthly rent checks to society block guides — practical reading for tenants, landlords and buyers comparing Islamabad, Lahore and Karachi."
+            description="From monthly rent checks to society block guides, practical reading for tenants, landlords and buyers comparing Islamabad, Lahore and Karachi."
             href="/articles/where-property-prices-are-heading-next"
             linkLabel="Read the lead"
           />
@@ -396,7 +383,7 @@ export function GuidesPage() {
     <ListingPage
       eyebrow="Practical guides"
       title="The stuff they forget to tell you."
-      description="Clear, step-by-step guides for the big property decisions—without the sales pitch."
+      description="Clear, step-by-step guides for the big property decisions, without the sales pitch."
       items={articles.filter((item: ContentItem) => item.kind === "Guide")}
     />
   );
@@ -422,7 +409,7 @@ export function ReportsPage() {
   return (
     <PublicLayout>
       <main className="container py-14 md:py-20">
-        <div className="max-w-2xl"><p className="eyebrow">Research desk</p><h1 className="display-heading mt-5">Pakistan property statistics at a glance.</h1><p className="mt-5 text-[16px] leading-7 text-ink/60">Illustrative desk figures for how we talk about prices, rents and yields — not an official index. Compare them with live listings and a walk around the block.</p></div>
+        <div className="max-w-2xl"><p className="eyebrow">Research desk</p><h1 className="display-heading mt-5">Pakistan property statistics at a glance.</h1><p className="mt-5 text-[16px] leading-7 text-ink/60">Illustrative desk figures for how we talk about prices, rents and yields, not an official index. Compare them with live listings and a walk around the block.</p></div>
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{statistics.map(([label, value, change, detail]) => <div className="admin-card" key={label}><p className="text-xs font-semibold uppercase tracking-[.12em] text-ink/45">{label}</p><p className="font-display mt-5 text-[38px] font-semibold tracking-[-.06em]">{value}</p><p className="mt-3 text-sm font-semibold text-coral">{change}</p><p className="mt-1 text-xs text-ink/45">{detail}</p></div>)}</div>
         <div className="mt-12 rounded-[20px] bg-sand p-7 md:p-10"><p className="eyebrow">How to read this</p><h2 className="font-display mt-3 text-[32px] font-semibold tracking-[-.05em]">Context matters more than one headline number.</h2><p className="mt-4 max-w-2xl text-sm leading-7 text-ink/60">These indicators are a starting point for research, not financial advice. Compare them with current files on <a className="underline underline-offset-4" href={milkiyat.url} target="_blank" rel="noopener noreferrer">{milkiyat.name}</a> and the practical guidance in our articles.</p></div>
       </main>
@@ -496,8 +483,7 @@ export function ContentDetailPage() {
               files on{" "}
               <a href={milkiyat.url} target="_blank" rel="noopener noreferrer">
                 {milkiyat.name}
-              </a>
-              , then come back to the calculators for the last bit of maths.
+              </a>, then come back to the calculators for the last bit of maths.
             </p>
           </article>
           <div className="mx-auto mt-14 max-w-2xl rounded-[18px] bg-sand p-6">
@@ -814,7 +800,7 @@ export function AboutPage() {
           <Principle
             icon={<BookOpen />}
             title="Explain, don’t sell"
-            text="Every guide starts with the question a real person is trying to answer—not a product to push."
+            text="Every guide starts with the question a real person is trying to answer, not a product to push."
           />
           <Principle
             icon={<BarChart3 />}
@@ -834,13 +820,12 @@ export function AboutPage() {
             decision.
           </h2>
           <p className="mt-6 max-w-2xl text-[15px] leading-7 text-ink/65">
-            We write about streets, transfer desks and monthly numbers — not
+            We write about streets, transfer desks and monthly numbers, not
             generic “housing market” copy. When a piece points to live
             inventory, we cite{" "}
             <a href={milkiyat.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
               {milkiyat.name}
-            </a>
-            , the Islamabad-based marketplace for browsing verified listings
+            </a>, the Islamabad-based marketplace for browsing verified listings
             across Pakistan. {siteBrand.name} is published alongside that
             marketplace: the rental guides stay editorial; the listings live on{" "}
             <a href={milkiyat.aboutUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
