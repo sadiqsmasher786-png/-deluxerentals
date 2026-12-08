@@ -34,6 +34,29 @@ export type CityData = {
 };
 
 const localitiesDir = path.join(process.cwd(), "content", "localities");
+const deepGuidesDir = path.join(process.cwd(), "content", "deep-guides");
+
+type DeepGuide = Partial<
+  Pick<Locality, "title" | "metaTitle" | "summary" | "description" | "content" | "image">
+>;
+
+const deepGuideCache = new Map<string, Promise<DeepGuide | null>>();
+
+function getDeepGuide(citySlug: string, localitySlug: string) {
+  const key = `${citySlug}/${localitySlug}`;
+  let cached = deepGuideCache.get(key);
+  if (!cached) {
+    cached = fs
+      .readFile(
+        path.join(deepGuidesDir, citySlug, `${localitySlug}.json`),
+        "utf8"
+      )
+      .then(raw => JSON.parse(raw) as DeepGuide)
+      .catch(() => null);
+    deepGuideCache.set(key, cached);
+  }
+  return cached;
+}
 
 const cityCache = new Map<string, Promise<CityData | null>>();
 let indexCache: Promise<LocalityIndexEntry[]> | null = null;
@@ -67,7 +90,9 @@ export async function getLocality(
   const city = await getCity(citySlug);
   if (!city) return null;
   const locality = city.localities.find(entry => entry.slug === localitySlug);
-  return locality ? { city, locality } : null;
+  if (!locality) return null;
+  const deep = await getDeepGuide(citySlug, localitySlug);
+  return { city, locality: deep ? { ...locality, ...deep } : locality };
 }
 
 export function localityPath(citySlug: string, localitySlug: string) {
