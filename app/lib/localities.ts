@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 
@@ -93,6 +94,51 @@ export async function getLocality(
   if (!locality) return null;
   const deep = await getDeepGuide(citySlug, localitySlug);
   return { city, locality: deep ? { ...locality, ...deep } : locality };
+}
+
+export function hasDeepGuide(citySlug: string, localitySlug: string) {
+  return existsSync(
+    path.join(deepGuidesDir, citySlug, `${localitySlug}.json`)
+  );
+}
+
+export type FaqItem = { question: string; answer: string };
+
+const FAQ_HEADING = /#{1,4}\s*(?:faq|frequently asked questions)[^\n]*/i;
+
+function stripMarkdown(text: string) {
+  return text
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/https?:\/\/[^\s)]+/g, "")
+    .replace(/\*\*|__|\*|`/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function extractFaqItems(content: string): FaqItem[] {
+  const heading = content.match(FAQ_HEADING);
+  if (!heading || heading.index === undefined) return [];
+  const section = content.slice(heading.index + heading[0].length);
+  const paras = section.split(/\n{2,}/);
+  const items: FaqItem[] = [];
+  for (let i = 0; i < paras.length && items.length < 10; i++) {
+    const para = paras[i].trim();
+    const qm = para.match(/^\*\*([^*]+?\?)\*\*([\s\S]*)$/);
+    if (!qm) continue;
+    const question = stripMarkdown(qm[1]);
+    let answer = stripMarkdown(qm[2]);
+    if (!answer) {
+      const parts: string[] = [];
+      for (let j = i + 1; j < paras.length; j++) {
+        const next = paras[j].trim();
+        if (!next || next.startsWith("#") || next.startsWith("**")) break;
+        parts.push(stripMarkdown(next));
+      }
+      answer = parts.join(" ");
+    }
+    if (question && answer) items.push({ question, answer });
+  }
+  return items;
 }
 
 export function localityPath(citySlug: string, localitySlug: string) {

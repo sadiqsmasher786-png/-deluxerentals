@@ -1,7 +1,12 @@
 import type { MetadataRoute } from "next";
 import { articles, contentPath, tools } from "@/lib/site-data";
 import { getMdxArticle, getMdxSlugs, sectionForKind } from "@/lib/mdx";
-import { getCity, listCities, localityPath } from "./lib/localities";
+import {
+  getCity,
+  hasDeepGuide,
+  listCities,
+  localityPath,
+} from "./lib/localities";
 import { siteUrl } from "./lib/site-config";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -60,7 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(data?.localities ?? []).map(locality => ({
       url: `${siteUrl}${localityPath(index.slug, locality.slug)}`,
       changeFrequency: "monthly" as const,
-      priority: 0.6,
+      priority: hasDeepGuide(index.slug, locality.slug) ? 0.7 : 0.6,
     })),
   ]);
 

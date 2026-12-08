@@ -6,6 +6,7 @@ import { BreadcrumbJsonLd, JsonLd } from "../../../lib/json-ld";
 import { siteUrl } from "../../../lib/site-config";
 import { markdownToHtml } from "@/lib/mdx";
 import {
+  extractFaqItems,
   getCity,
   getLocality,
   listCities,
@@ -67,6 +68,7 @@ export default async function LocalityPage({
   const { city, locality } = found;
 
   const html = await markdownToHtml(locality.content);
+  const faqItems = extractFaqItems(locality.content);
   const canonical = `${siteUrl}${localityPath(city.slug, locality.slug)}`;
   const related = city.localities
     .filter(entry => entry.slug !== locality.slug)
@@ -166,9 +168,28 @@ export default async function LocalityPage({
               name: siteBrand.name,
               url: siteUrl,
             },
+            image: locality.image.startsWith("http")
+              ? locality.image
+              : undefined,
             mainEntityOfPage: canonical,
           }}
         />
+        {faqItems.length > 0 && (
+          <JsonLd
+            data={{
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: faqItems.map(item => ({
+                "@type": "Question",
+                name: item.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: item.answer,
+                },
+              })),
+            }}
+          />
+        )}
         <JsonLd
           data={{
             "@context": "https://schema.org",
