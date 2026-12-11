@@ -102,6 +102,25 @@ export function hasDeepGuide(citySlug: string, localitySlug: string) {
   );
 }
 
+export type CityGuide = { dek: string; content: string };
+
+const cityGuidesDir = path.join(process.cwd(), "content", "city-guides");
+const cityGuideCache = new Map<string, Promise<CityGuide | null>>();
+
+export function getCityGuide(slug: string): Promise<CityGuide | null> {
+  const key = slug.trim().toLowerCase();
+  if (!/^[a-z0-9-]+$/.test(key)) return Promise.resolve(null);
+  let cached = cityGuideCache.get(key);
+  if (!cached) {
+    cached = fs
+      .readFile(path.join(cityGuidesDir, `${key}.json`), "utf8")
+      .then(raw => JSON.parse(raw) as CityGuide)
+      .catch(() => null);
+    cityGuideCache.set(key, cached);
+  }
+  return cached;
+}
+
 export type FaqItem = { question: string; answer: string };
 
 const FAQ_HEADING = /#{1,4}\s*(?:faq|frequently asked questions)[^\n]*/i;
