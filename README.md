@@ -60,6 +60,8 @@ pnpm ci
 4. Run `pnpm exec prisma db push` once against Neon.
 5. Confirm `/`, a rental guide, `/about`, `/sitemap.xml` and `/robots.txt`.
 
+Versioned `/_next/static/*` assets use a three-year immutable browser/CDN cache. Page and API response caching remains governed by their own Next.js/Vercel behavior.
+
 See `docs/architecture.md` for product routes and SEO notes.
 
 ## Editorial rule

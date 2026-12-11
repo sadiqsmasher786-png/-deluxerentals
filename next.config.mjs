@@ -14,6 +14,19 @@ const nextConfig = {
       },
     ],
   },
+  async headers() {
+    return [
+      {
+        source: "/_next/static/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=94608000, s-maxage=94608000, immutable",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
