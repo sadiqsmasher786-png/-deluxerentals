@@ -4,7 +4,15 @@ import { notFound } from "next/navigation";
 import { SiteFooter, SiteHeader } from "../../components/site-chrome";
 import { BreadcrumbJsonLd, JsonLd } from "../../lib/json-ld";
 import { siteUrl } from "../../lib/site-config";
-import { getCity, listCities, localityPath, type Locality } from "../../lib/localities";
+import {
+  extractFaqItems,
+  getCity,
+  getCityGuide,
+  listCities,
+  localityPath,
+  type Locality,
+} from "../../lib/localities";
+import { markdownToHtml } from "@/lib/mdx";
 import { milkiyat } from "@/lib/partners";
 import { siteBrand } from "@shared/site-brand";
 
@@ -22,8 +30,11 @@ export async function generateMetadata({
   const { city: slug } = await params;
   const city = await getCity(slug);
   if (!city) return {};
+  const guide = await getCityGuide(slug);
   const title = `Renting in ${city.display}: societies & areas guide`;
-  const description = `Locality-by-locality notes on renting in ${city.display}, ${city.localities.length} housing societies and areas, what each is like, and what tenants should check.`;
+  const description =
+    guide?.dek ??
+    `Locality-by-locality notes on renting in ${city.display}, ${city.localities.length} housing societies and areas, what each is like, and what tenants should check.`;
   return {
     title,
     description,
@@ -64,6 +75,9 @@ export default async function CityPage({
   const { city: slug } = await params;
   const city = await getCity(slug);
   if (!city) notFound();
+  const guide = await getCityGuide(slug);
+  const guideHtml = guide ? await markdownToHtml(guide.content) : null;
+  const faqItems = guide ? extractFaqItems(guide.content) : [];
 
   const societies = city.localities.filter(l => l.type === "society");
   const areas = city.localities.filter(l => l.type !== "society");
@@ -113,11 +127,15 @@ export default async function CityPage({
               localities explained.
             </h1>
             <p className="mt-5 text-[16px] leading-7 text-ink/60">
-              {city.display} has {societies.length} housing societies and{" "}
-              {areas.length} recognised localities in our coverage. Each guide
-              below covers what the area is, how daily life works, and what
-              tenants should verify before signing, society charges, visitor
-              policy, utilities backup and the commute.
+              {guide?.dek ?? (
+                <>
+                  {city.display} has {societies.length} housing societies and{" "}
+                  {areas.length} recognised localities in our coverage. Each
+                  guide below covers what the area is, how daily life works,
+                  and what tenants should verify before signing, society
+                  charges, visitor policy, utilities backup and the commute.
+                </>
+              )}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="/guides/renting-without-regrets" className="button button-outline">
@@ -128,6 +146,13 @@ export default async function CityPage({
               </a>
             </div>
           </div>
+
+          {guideHtml && (
+            <div
+              className="prose-custom mt-12 max-w-2xl"
+              dangerouslySetInnerHTML={{ __html: guideHtml }}
+            />
+          )}
 
           <section className="mt-14 rounded-[20px] bg-sand p-7 md:p-10">
             <p className="eyebrow">Compare live listings</p>
@@ -231,6 +256,22 @@ export default async function CityPage({
             })),
           }}
         />
+        {faqItems.length > 0 && (
+          <JsonLd
+            data={{
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: faqItems.map(item => ({
+                "@type": "Question",
+                name: item.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: item.answer,
+                },
+              })),
+            }}
+          />
+        )}
         <BreadcrumbJsonLd
           items={[
             { name: "Home", url: siteUrl },
