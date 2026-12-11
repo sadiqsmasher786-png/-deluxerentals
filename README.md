@@ -56,7 +56,7 @@ pnpm ci
 
 1. Import this repository as a Next.js project.
 2. Build command: `pnpm run vercel-build`.
-3. Set `NEXT_PUBLIC_SITE_URL` to `https://deluxerentals.online`, plus `DATABASE_URL`, `DIRECT_URL` and `AUTH_SECRET`.
+3. Set `DATABASE_URL`, `DIRECT_URL` and `AUTH_SECRET`. Production canonical URLs use `https://deluxerentals.online`; `NEXT_PUBLIC_SITE_URL` is only a local override.
 4. Run `pnpm exec prisma db push` once against Neon.
 5. Confirm `/`, a rental guide, `/about`, `/sitemap.xml` and `/robots.txt`.
 
